@@ -25,3 +25,4 @@ NB: v2 container spec is gRPC based. There's a proto file for the API the contai
 
 * Pre-processing: for sagemaker algos goal is to replicate the `sagemaker deploy` functionality, assuming client is doing preprocessing. MLflow provides capability to save out an MLmodel, wrapper around support for different frameworks, you can provide preprocessing as a function in that class.
 * Drift and explainability: achieved by having containers have those routes in there. When someone says they want explainability for image classification it calls it as part of the `run` route.
+  * Explainability in modzy container v2 spec: output from spec has 3 components: (1) main result required inference result, (2) explainability result, you can specify from standardized results formats/explainability formats for image transformation on adding explainability mask (highlighted pixels) on an image; you can use LIME or SHAP and you just have to conform to the format.
