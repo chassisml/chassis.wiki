@@ -73,3 +73,77 @@ Our containers work with any orchestrator. KFServing promoted the idea of having
 2. containerizer.publish(“model.foo”, sklearn, target=”docker-registry”) [default?]
 3a. !kubectl apply -f ‘apiVersion: v1/deployment… yaml which references registry repo for the model image’
 3b. Or! `kubectl run` equivalent which is less typing
+
+# Python Model Interface
+
+The trained model artefact implementation comes from a model training library.
+
+Inspired by the MLFlow implementation: https://www.mlflow.org/docs/latest/python_api/mlflow.models.html#module-mlflow.models
+
+TODO: Talk about removing the MLFlow dependency.
+
+### Requirements
+
+We propose the following:
+
+```python
+def load(self, context)
+def predict(self, context, input) # Need to think about the data format of the input
+
+# Optional methods
+def preprocess(self, context, input)
+def postprocess(self, context, output)
+def explain(self, context, input) # <- PLACEHODLER - Called with every prediction - depends on implementation - TODO
+def drift(self, context, input) # <- PLACEHODLER - Called with every prediction - depends on implementation - TODO
+...
+```
+
+## Serving API
+
+The API exposed to users:
+
+- Modzy GRPC
+- KFServing V1 REST
+- [KFServing V2 REST](https://github.com/kubeflow/kfserving/blob/master/docs/predict-api/v2/required_api.md)
+- KFServing V1 GRPC
+- KFServing V2 GRPC
+- [Triton Inference Server](https://github.com/triton-inference-server/server)
+
+### Will
+
+The API implementations will:
+
+- Convert the data in the format of the API to the data format expected by the model interface.
+
+### KFServing V2 REST
+
+See: https://github.com/kubeflow/kfserving/blob/master/docs/predict-api/v2/required_api.md
+
+In summary:
+
+```
+Health:
+
+GET v2/health/live GET v2/health/ready GET v2/models/${MODEL_NAME}[/versions/${MODEL_VERSION}]/ready
+
+Server Metadata:
+
+GET v2
+
+Model Metadata:
+
+GET v2/models/${MODEL_NAME}[/versions/${MODEL_VERSION}]
+
+Inference:
+
+POST v2/models/${MODEL_NAME}[/versions/${MODEL_VERSION}]/infer
+```
+
+
+## Artifact Output
+
+How to store the resulting artefacts. For example:
+
+* Docker tarball
+* Modzy model marketplace
+* Docker hub
