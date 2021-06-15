@@ -74,7 +74,7 @@ Our containers work with any orchestrator. KFServing promoted the idea of having
 3a. !kubectl apply -f ‘apiVersion: v1/deployment… yaml which references registry repo for the model image’
 3b. Or! `kubectl run` equivalent which is less typing
 
-# Key Interfaces Discussion
+# Key Interfaces
 
 ## Python Model Interface
 
