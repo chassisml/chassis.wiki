@@ -74,7 +74,9 @@ Our containers work with any orchestrator. KFServing promoted the idea of having
 3a. !kubectl apply -f ‘apiVersion: v1/deployment… yaml which references registry repo for the model image’
 3b. Or! `kubectl run` equivalent which is less typing
 
-# Python Model Interface
+# Key Interfaces Discussion
+
+## Python Model Interface
 
 The trained model artefact implementation comes from a model training library.
 
