@@ -97,6 +97,7 @@ In the future it will support:
 - KFServing V1 GRPC
 - KFServing V2 GRPC
 - [Triton Inference Server](https://github.com/triton-inference-server/server)
+- [Seldon-Core REST/gRPC API](https://docs.seldon.io/projects/seldon-core/en/v1.1.0/reference/apis/external-prediction.html)
 
 ### Selecting an API
 
@@ -111,6 +112,10 @@ When the user submits their model to the builder service, the metadata tells the
 There is an impedance mismatch between what is expected by the MLFlow interface, and that provided by the interface inputs.
 
 Therefore, the API implementations will convert the data from the incoming API type, to that expected by MLFlow.
+
+### Related Work
+
+- [Seldon MLServer](https://github.com/SeldonIO/MLServer)
 
 ## Artifact Output
 
