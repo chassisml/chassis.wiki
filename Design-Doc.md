@@ -76,76 +76,44 @@ Our containers work with any orchestrator. KFServing promoted the idea of having
 
 # Key Interfaces
 
-## Python Model Interface
+## Model Interface
 
-The trained model artefact implementation comes from a model training library.
+All models are expected to be packaged with MLflow. The MLFlow bundle is then submitted to the builder service, along with some metadata.
 
-Inspired by the MLFlow implementation: https://www.mlflow.org/docs/latest/python_api/mlflow.models.html#module-mlflow.models
-
-TODO: Talk about removing the MLFlow dependency.
-
-### Requirements
-
-We propose the following:
-
-```python
-def load(self, context)
-def predict(self, context, input) # Need to think about the data format of the input
-
-# Optional methods
-def preprocess(self, context, input)
-def postprocess(self, context, output)
-def explain(self, context, input) # <- PLACEHODLER - Called with every prediction - depends on implementation - TODO
-def drift(self, context, input) # <- PLACEHODLER - Called with every prediction - depends on implementation - TODO
-...
-```
+The benefit of this is that we can take advantage of all the work that currently exists that wrap a consistent interface around many different ML libraries. You can read more about the models it supports in the [MLFlow documentation](https://www.mlflow.org/docs/latest/models.html).
 
 ## Serving API
 
-The API exposed to users:
+Once a model package (and metadata) is sent to the builder service, the builder service creates a container. The container contains code that exposes a number of servers which are programmed to satisfy the APIs of any serving framework.
+
+Initially it will support:
 
 - Modzy GRPC
-- KFServing V1 REST
 - [KFServing V2 REST](https://github.com/kubeflow/kfserving/blob/master/docs/predict-api/v2/required_api.md)
+
+In the future it will support:
+
+- KFServing V1 REST
 - KFServing V1 GRPC
 - KFServing V2 GRPC
 - [Triton Inference Server](https://github.com/triton-inference-server/server)
 
-### Will
+### Selecting an API
 
-The API implementations will:
+When the user submits their model to the builder service, the metadata tells the builder which API to implement. The container will only implement one API at a time because:
 
-- Convert the data in the format of the API to the data format expected by the model interface.
+- You don't want to waste resources serving an API that isn't used
+- Hosting multiple unused APIs increases the attack surface
+- Hard to make servers work nicely together (e.g. GRPC and HTTP servers would have to be run in separate processes, which complicates the code)
 
-### KFServing V2 REST
+### Data Conversion
 
-See: https://github.com/kubeflow/kfserving/blob/master/docs/predict-api/v2/required_api.md
+There is an impedance mismatch between what is expected by the MLFlow interface, and that provided by the interface inputs.
 
-In summary:
-
-```
-Health:
-
-GET v2/health/live GET v2/health/ready GET v2/models/${MODEL_NAME}[/versions/${MODEL_VERSION}]/ready
-
-Server Metadata:
-
-GET v2
-
-Model Metadata:
-
-GET v2/models/${MODEL_NAME}[/versions/${MODEL_VERSION}]
-
-Inference:
-
-POST v2/models/${MODEL_NAME}[/versions/${MODEL_VERSION}]/infer
-```
-
+Therefore, the API implementations will convert the data from the incoming API type, to that expected by MLFlow.
 
 ## Artifact Output
 
-How to store the resulting artefacts. For example:
+The built containers produce a tar file. This is the default return type, and is returned to the user. 
 
-* Docker tarball
-* Modzy model marketplace
-* Docker hub
+The container tar can optionally be pushed to docker hub and the Modzy model marketplace.
