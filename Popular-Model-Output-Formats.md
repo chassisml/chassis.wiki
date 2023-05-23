@@ -153,3 +153,30 @@
   }
 ]
 ```
+
+## `dandelin/vilt-b32-finetuned-vqa`
+ - Monthly DLs: 83,009
+```json
+[
+  {
+    "score": 0.7786206603050232,
+    "answer": "laying down"
+  },
+  {
+    "score": 0.7180566191673279,
+    "answer": "sitting"
+  },
+  {
+    "score": 0.6350995302200317,
+    "answer": "resting"
+  },
+  {
+    "score": 0.5804653763771057,
+    "answer": "laying"
+  },
+  {
+    "score": 0.29152536392211914,
+    "answer": "relaxing"
+  }
+]
+```
