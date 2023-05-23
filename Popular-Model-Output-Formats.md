@@ -70,3 +70,86 @@
 ]
 ```
 
+## `xlm-roberta-base`
+ - Monthly DLs: 25,485,905
+```json
+[
+  {
+    "score": 0.8260436654090881,
+    "token": 5155,
+    "token_str": "day",
+    "sequence": "Today is a beautiful day."
+  },
+  {
+    "score": 0.08115197718143463,
+    "token": 1442,
+    "token_str": "dag",
+    "sequence": "Today is a beautiful dag."
+  },
+  {
+    "score": 0.022403007373213768,
+    "token": 42141,
+    "token_str": "morning",
+    "sequence": "Today is a beautiful morning."
+  },
+  {
+    "score": 0.01266667153686285,
+    "token": 14000,
+    "token_str": "weekend",
+    "sequence": "Today is a beautiful weekend."
+  },
+  {
+    "score": 0.00515148788690567,
+    "token": 68318,
+    "token_str": "Monday",
+    "sequence": "Today is a beautiful Monday."
+  }
+]
+```
+
+## `microsoft/resnet-18`
+ - Monthly DLs: 24,820,391
+```json
+[
+  {
+    "score": 0.5545146465301514,
+    "label": "tiger, Panthera tigris"
+  },
+  {
+    "score": 0.4439498782157898,
+    "label": "tiger cat"
+  },
+  {
+    "score": 0.0012812254717573524,
+    "label": "tabby, tabby cat"
+  },
+  {
+    "score": 0.00007760052540106699,
+    "label": "lynx, catamount"
+  },
+  {
+    "score": 0.00004927211193717085,
+    "label": "jaguar, panther, Panthera onca, Felis onca"
+  }
+]
+```
+
+## `gpt2`
+ - Monthly DLs: 21,488,226
+```json
+[
+  {
+    "generated_text": "My name is Clara and I am a scientist and a biologist and are looking to go into science to help others see a real life problem in the world,\" he said.\n\nThe project is part of a new phase of our exploration of how nature"
+  }
+]
+```
+
+## `t5-base`
+ - Monthly DLs: 6,339,864
+```json
+[
+  {
+    "translation_text": "Mein Name ist Wolfgang und ich lebe in Berlin"
+  }
+]
+```
