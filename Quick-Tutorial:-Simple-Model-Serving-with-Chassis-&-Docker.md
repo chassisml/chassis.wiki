@@ -8,28 +8,10 @@ To start, make sure to [install Docker](https://docs.docker.com/engine/install/)
 
 ## 2. Pull and run the Docker container
 
-To pull the model we'll use for this tutorial, open up a terminal where ever you plan to serve your models and run the following command:
+To pull the model we'll use for this tutorial, open up a terminal wherever you plan to serve your models and run the following command:
 
 ```bash
-$ docker pull bmunday131/my-first-chassis-model:0.0.2
-```
-
-Once the container image is downloaded, get the ID of this chassis container image by running
-
-```bash
-$ docker images
-```
-
-which should show the following table
-
-| REPOSITORY | TAG | IMAGE ID | CREATED | SIZE |
-|-----------|---|---|---|---|
-| bmunday131/my-first-chassis-model | 0.0.1 | b6b74fc9e7ea | 27 hours ago | 3.12GB |
-
-copy the **IMAGE ID** and add run the following command after pasting the **IMAGE ID** at the end like this example below
-
-```bash
-$ docker run -p 45000:45000 b6b74fc9e7ea
+$ docker run -p 45000:45000 bmunday131/my-first-chassis-model:0.0.2
 ```
 
 This chassis model container is now live at 'localhost:45000' and is ready to run inferences via a gRPC client or, more conveniently, through the [chassisml Python SDK](https://pypi.org/project/chassisml/).
